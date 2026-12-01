@@ -11,5 +11,5 @@ attitude angles and wind for specified netCDF-archived files.
 3. A Shiny app that provides a convenient way of running the processor and
 viewing the results.
 
-
+4. Another Shiny app (KFview) that supports examination of the results.
 

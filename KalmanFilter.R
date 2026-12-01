@@ -53,8 +53,8 @@ SHINY <- ifelse(Sys.info()['user'] == 'shiny', TRUE, FALSE)
 ## These are the run options to set via command-line or UI:
 GeneratePlots <- TRUE
 ShowPlots <- FALSE  ## leave FALSE for batch runs or shiny-app runs
-UpdateAKRD <- FALSE
-UpdateSSRD <- FALSE
+UpdateAKRD <- TRUE  # These use  the new representations  of AKRD/SSRD
+UpdateSSRD <- TRUE  #  "  "
 SimpleOnly <- FALSE   ## set TRUE to use CorrectPitch/CorrectHeading w/o KF
 ALL <- FALSE
 ALLHR <- FALSE
@@ -115,7 +115,7 @@ if (!interactive()) {  ## can run interactively or via Rscript; this is for Rscr
       ProjectDir <- Project
     }
   } else {
-    print ("Usage: Rscript KalmanFilter.R Project Flight UpdateAKRD[y/N] UpdateSSRD[y,N] Simple[y/N] Interval[10]")
+    print ("Usage: Rscript KalmanFilter.R Project Flight UpdateAKRD[Y/n] UpdateSSRD[Y,n] Simple[y/N] Interval[10]")
     print ("Example: Rscript KalmanFilter.R CSET rf01 y y n 15")
     stop("exiting...")
   }
@@ -215,8 +215,9 @@ if (!interactive()) {  ## can run interactively or via Rscript; this is for Rscr
     flight <- sprintf('rf%02d', getNextHR(ProjectDir, Project))
     HighRate <- TRUE
   } else if (nchar(x) > 0) {
-    if (!is.na(as.numeric(x))) {
-      flight <- sprintf('rf%02d', as.numeric(x))
+    if (!is.na(as.numeric(x))) { ## nymber is supplied; interpret as ft
+      fno <- as.numeric(x)
+      flight <- paste0('rf', sprintf('%02d', fno))
     } else {
       flight <- x
       if (grepl('h', flight)) {
@@ -748,6 +749,9 @@ for (flight in Fl) {
     r <- r1:r2
     DP <- D1[r, ]
     DP <- transferAttributes(D1, DP)
+    
+    # make output directory if missing:
+    if(!file.exists('./KFplots')) {dir.create('./KFplots')}
     if (GeneratePlots && !SimpleOnly) {
       print ("generating plots")
       png (file='KFplots/Position.png', width=900, height=600, res=150)
@@ -825,7 +829,7 @@ for (flight in Fl) {
       de <- data.frame (reshape2::melt(d2, 1, c(2,4,3,5), factorsAsStrings=TRUE), VarGroup, PanelGroup)
       g7 <- ggplot(dd, aes(x=Time)) + facet_grid(PanelGroup ~ .) 
       g7 <- g7 + geom_ribbon(aes(x=Time, ymin=value, ymax=value), data=de, alpha=0.25)  ##alpha=.25 
-      g7 <- g7 + geom_path(aes(x=Time, y=value, colour=VarGroup, linetype=VarGroup, size=VarGroup), data=dd)
+      g7 <- g7 + geom_path(aes(x=Time, y=value, colour=VarGroup, linetype=VarGroup), data=dd) # , linewidth=VarGroup), data=dd)
       g7 <- g7 + ylim(-0.05,0.05)
       g7 <- g7 + scale_linetype_manual ('', labels=lvl, breaks=lvl, values = c(1,1))
       g7 <- g7 + scale_colour_manual('', labels = lvl, breaks=lvl, values = c('blue', 'red'))
@@ -1121,7 +1125,7 @@ for (flight in Fl) {
         )
       }
     }
-    if (file.exists ('KFplots/HCPlot.pdf')) {system ('convert KFplots/HCPlot.pdf KFplots/HCPlot.png')}
+    if (file.exists ('KFplots/HCPlot.pdf')) {system ('majick convert KFplots/HCPlot.pdf KFplots/HCPlot.png')}
     cmd <- sprintf ('cd KFplots;tar cvfz %sPlots%s.tgz *png', Project, flight)
     system(cmd)
     print (sprintf ('plots generated -- %s', Sys.time()))
@@ -1152,6 +1156,10 @@ for (flight in Fl) {
     source ('chunks/modify-new-netcdf.R')
   }
 }
-## modify-new-netcdf.R
+## save the plots (if present) to the output directory:
+if(GeneratePlots) {
+  file.copy(sprintf('KFplots/%sPlots%s.tgz', Project, flight), outputDirectory, overwrite=TRUE)
+}
+
 print (sprintf ("Kalman Processor is finished -- %s", Sys.time()))
 
