@@ -26,6 +26,7 @@ DIF <- WPPRIME - WPSTAR
 DIF <- zoo::na.approx (as.vector(DIF), maxgap=1000*Rate, na.rm=FALSE,
                        rule = 2)
 DIF[is.na(DIF)] <- 0
+DIF[is.infinite(DIF)] <- 0  # Added 261201 to avoid occasional error on ground before takeoff.
 tau <- 600 * Rate
 DIF <- signal::filtfilt (signal::butter (3, 2/tau), DIF)
 Data$ROC <- WPSTAR + DIF
