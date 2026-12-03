@@ -11,7 +11,9 @@ STDVARS <- c('AKRD', 'GGALT', 'LATC', 'LONC', 'PITCH', 'GGVSPD', 'ACINS',
              'LAT', 'LON',
              'ROLL', 'SSRD', 'THDG', 'UXC', 'VYC', 'WIC', 'WSC', 'WDC',
              'VEW', 'VNS', 'GGLAT', 'GGLON', 'GGVEW', 'GGVNS')
-Data <- getNetCDF(setFileName('WCR-TEST', 'tf01KF'), standardVariables(unique(c(STDVARS, KFVARS))))
+fname <- setFileName('WCR-TEST', 'tf01KF')
+fname <- sub(sprintf('%s/', Project), sprintf('%s/KF/', Project), fname)
+Data <- getNetCDF(fname, standardVariables(unique(c(STDVARS, KFVARS))))
 if(any(Data$TASX > 80)) {
   itas <- which(Data$TASX > 80)
   Data <- Data[itas[1]:itas[length(itas)], ]
