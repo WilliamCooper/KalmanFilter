@@ -1156,7 +1156,7 @@ for (flight in Fl) {
     source ('chunks/modify-new-netcdf.R')
   }
 }
-## save the plots (if present) to the output directory:
+## save the plots (if present) GOTHAAMto the output directory:
 if(GeneratePlots) {
   file.copy(sprintf('KFplots/%sPlots%s.tgz', Project, flight), outputDirectory, overwrite=TRUE)
 }

@@ -1,6 +1,6 @@
 %% LyX 2.2.2 created this file.  For more info, see http://www.lyx.org/.
 %% Do not edit unless you really know what you are doing.
-\documentclass[12pt,british,english]{article}
+\documentclass[12pt,british]{article}
 \usepackage{mathptmx}
 \usepackage[T1]{fontenc}
 \usepackage[letterpaper]{geometry}
@@ -1606,14 +1606,19 @@ netCDF interface is based on the R package ``ncdf4'' (\citet{ncdf4}).
 
 \subsection*{}
 
-\selectlanguage{english}%
+\selectlanguage{british}%
 \clearpage
 
-\selectlanguage{british}%
-\bibliographystyle{copernicus}
-\bibliography{WAC}
+\label{sec:bibliography}
 
-\selectlanguage{english}%
+\bibliographystyle{plainnat}
+\addcontentsline{toc}{section}{\refname}\bibliography{/home/cooperw/RStudio/WAC}
+
+% \selectlanguage{british}%
+% \bibliographystyle{copernicus}
+% \bibliography{WAC}
+
+\selectlanguage{american}%
 \begin{center}
 \textsf{\textcolor{blue}{\textendash{} End of Memo \textendash{}}}
 \par\end{center}
