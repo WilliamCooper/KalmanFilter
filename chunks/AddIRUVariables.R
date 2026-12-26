@@ -17,6 +17,10 @@ D1$VSPD <- zoo::na.approx (as.vector(D1$VSPD), maxgap=1000, na.rm=FALSE, rule=2)
 D1$vndot <- signal::sgolayfilt (D1$VNS, 3, .span, m=1) * Rate  # m=1 for first deriv.
 D1$vedot <- signal::sgolayfilt (D1$VEW, 3, .span, m=1) * Rate
 D1$vudot <- signal::sgolayfilt (D1$VSPD, 3, .span, m=1) * Rate
+if(needACINS) {
+  D1$ACINS <- D1$vudot
+  Data$ACINS <- D1$vudot
+}
 ## transform to the a-frame for comparison to the IRU:
 G <- D1$Grav
 VL <- matrix(c(D1$VEW, D1$VNS, D1$VSPD), ncol=3)

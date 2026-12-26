@@ -11,6 +11,8 @@ NeedIRU <- TRUE
 if (('BLATA' %in% FI$Variables) && ('BYAWR' %in% FI$Variables)) {
   NeedIRU <- FALSE
 }
+# Some LR files do not have ACINS; see if substitute needed:
+needACINS <- !('ACINS' %in% FI$Variables) 
 
 ## Allow old-style GPS rates-of-climb
 VROC <- 'GGVSPD'
@@ -59,6 +61,9 @@ if (NeedIRU) {
                'VEW', 'VNS', 'VSPD', 'GGVEW', 'GGVNS', VROC,
                'PITCH', 'ROLL', 'THDG', 'TASX', 'ATTACK', 'SSLIP', 
                'PSXC', 'ATX', 'ACINS', 'ADIFR', 'QCF', 'BDIFR')
+  if (needACINS) {
+    VarList <- VarList[!VarList %in% 'ACINS']  # Remove from list to avoid failure.
+  }
   if ('BLONGA' %in% FI$Variables) { ## Allow for case where body acc present, rots absent.
     VarList <- c(VarList, 'BLATA', 'BLONGA', 'BNORMA')
   }
@@ -76,6 +81,9 @@ if (NeedIRU) {
                'PITCH', 'ROLL', 'THDG', 'TASX', 'ATTACK', 'SSLIP', 
                'PSXC', 'ATX', 'ACINS', 'ADIFR', 'QCF', 'BDIFR',
                'BLATA', 'BLONGA', 'BNORMA', 'BPITCHR', 'BROLLR', 'BYAWR')
+  if (needACINS) {
+    VarList <- VarList[!VarList %in% 'ACINS']  # Remove from list to avoid failure.
+  }
   Data <- getNetCDF (fname, VarList)
   removeOffsets (Data, VarList)
   Data$Grav <- Gravity (Data$LAT, Data$GGALT)
