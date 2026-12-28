@@ -36,6 +36,20 @@
 ##   For a), b) or c) the processed file will be overwritten without warning.
 ##   For d), e) f) or g) only files not previously processed will be processed.
 
+## 1-Hz files must be processed first and will be read and used for 25-Hz
+## processing. The 1-Hz files should contain the following variables:
+## LAT, LON, ALT, GGLAT, GGLON, GGALT, VEW, VNS, VSPD, GVEW, GGVNS,
+## PITCH, ROLL, THDG, TASX, ATTACK, SSLIP, PSXC, ATX, ACINS, ADIFR, QCF, BDIFR.
+## 
+## All are used in this processor. The exception is ACINS, for which a
+## substitute is calculated by differentiating the vertical motion if it is
+## absent. Results will be better if the original variable is used and if
+## the following IRU variables for acceleration and rotation are present:
+## BLATA, BLONGA, BNORMA, BPITCHR, BROLLR, BYAWR. If the latter six
+## measurements are not available, they will be reconstructed from
+## the derivatives of the body angles (with transformation to the
+## reference frame of the IRU).
+
 print (sprintf ('Kalman Processor is starting -- %s', Sys.time()))
 thisFileName <- "KalmanFilter"
 require(Ranadu, quietly = TRUE, warn.conflicts=FALSE)
@@ -320,11 +334,14 @@ for (flight in Fl) {
     if (!file.exists(fcheck) && !file.exists(fcheck2) && !file.exists(fcheck3)) {
       print (sprintf ('LR processed KF file %s or %s not present; skipping file %s', 
                       fcheck, fcheck2, fname))
+      print(' 1-Hz files must be processed and available')
+      print(' before 25-Hz files can be processed.')
       next
     }
   } else {
     fname = sprintf("%s%s/%s%s.nc", Directory, ProjectDir, Project, flight)
   }
+ 
   
   # function to copy attributes from old variable (e.g., PITCH) to new one (e.g., PITCHKF)
   # (placed here because it is used for both LR and HR processing)
@@ -361,6 +378,13 @@ for (flight in Fl) {
     if(file.exists(fname1c)) {
       fname1 <- fname1c
     }
+    # check for required variables:
+    FCHK <- DataFileInfo(fname1, LLrange = FALSE)
+    if(any(!(VarList %in% FCHK$Variables))) {
+      print(sprintf(" An expected variable is missing from %s; skipping this file", fname1))
+      print(' See the script header comments for required variables')
+      next
+    }
     D1 <- getNetCDF(fname1, VarList)
     Rate <- 1
     D1$Grav <- Gravity (D1$LAT, D1$GGALT)
@@ -380,13 +404,24 @@ for (flight in Fl) {
     Cor[, 7] = with(D1, PITCHKF - PITCH)
     Cor[, 8] = with(D1, ROLLKF - ROLL)
     Cor[, 9] = with(D1, THDGKF - THDG)
+    ## This specifies Cor to span D1, but need result to match D25.
+    ## Adjust the size below to match D25 start and end by eliminating
+    ## values or adding duplicate values at the start or end.
     rm(Data)
     print (sprintf ('reading HR data -- %s', Sys.time()))
     print (sprintf ('Kalman-loop 10%% done'))
     ## Get the needed variables from the 25-Hz file
     fname25 <- setFileName(Project, flight)
-    FI <- DataFileInfo(fname25)
-    VarList <- VarList[-which(!(VarList %in% FI$Variables))]
+    # Eliminate KF variables from list required in HR file:
+    VarList <- VarList[-grep('KF', VarList)]
+    FI <- DataFileInfo(fname25, LLrange = FALSE)
+    # Check if needed variables are present:
+    if(any(!(VarList %in% FI$Variables))) {
+      print(sprintf(" An expected variable is missing from %s; skipping this file", fname25))
+      print(' See the script header comments for required variables.')
+      print(' These are all needed to recalculate the components of the wind.')
+      next
+    }
     D25 <- getNetCDF(fname25, VarList)
     D25$Grav <- Gravity (D25$LAT, D25$GGALT)
     Data <- D25
@@ -415,28 +450,29 @@ for (flight in Fl) {
     SE1 <- getStartEnd(D1)
     SE25 <- getStartEnd(D25)
     nsec <- function(T) {
-      as.integer(T %% 100 + (T %/% 100) * 60 + (T %/% 10000) * 3600)
+      as.integer(T %% 100 + ((T %% 10000) %/% 100) * 60 + (T %/% 10000) * 3600)
     }
     if(SE1[1] > SE25[1]) {
       gap <- nsec(SE1[1]) - nsec(SE25[1])
       for (n in 1:gap) {
-        Cor <- rbind(Cor[1,], Cor)
+        Cor <- rbind(Cor[1,], Cor)  # Duplicate initial values
       }
     } else if (SE1[1] < SE25[1]) {
       gap <- nsec(SE25[1]) - nsec(SE1[1])
-      Cor <- Cor[(gap+1):nrow(Cor), ]
+      Cor <- Cor[(gap+1):nrow(Cor), ]  # Eliminate unmatched values at start.
     } 
     if(SE1[2] > SE25[2]) {
       gap <- nsec(SE1[2]) - nsec(SE25[2])
-      Cor <- Cor[1:(nrow(Cor) - gap), ]
+      Cor <- Cor[1:(nrow(Cor) - gap), ]  # Eliminate unmatched values at end.
     } else if (SE1[2] < SE25[2]) {
       gap <- nsec(SE25[2]) - nsec(SE1[2])
       if (gap > 0) {
         for (n in 1:gap) {
-          Cor <- rbind(Cor, Cor[nrow(Cor), ])
+          Cor <- rbind(Cor, Cor[nrow(Cor), ])  # duplicated final values to match.
         }
       }
     }
+    print(' dim of Cor:');dim(Cor);nrow(D25)
     print (sprintf ('interpolation -- %s', Sys.time()))
     print (sprintf ('Kalman-loop 25%% done'))
     C25 <- vector('numeric', nrow(D25) * 9)
