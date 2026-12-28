@@ -472,7 +472,6 @@ for (flight in Fl) {
         }
       }
     }
-    print(' dim of Cor:');dim(Cor);nrow(D25)
     print (sprintf ('interpolation -- %s', Sys.time()))
     print (sprintf ('Kalman-loop 25%% done'))
     C25 <- vector('numeric', nrow(D25) * 9)

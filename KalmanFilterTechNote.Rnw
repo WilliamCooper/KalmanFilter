@@ -1,4 +1,4 @@
-%% LyX 2.2.2 created this file.  For more info, see http://www.lyx.org/.
+%% LyX 2.3.2 created this file.  For more info, see http://www.lyx.org/.
 %% Do not edit unless you really know what you are doing.
 \documentclass[12pt,twoside,english,12pt,twoside,english]{article}
 \usepackage{mathptmx}
@@ -25,9 +25,9 @@
 \usepackage{graphicx}
 \usepackage{esint}
 \usepackage[authoryear]{natbib}
-\newindex[Index]{idx}
-\newindex[Variable Names and Acronyms]{var}
-\newindex[List of Symbols]{lis}
+\newindex{idx}
+\newindex{var}
+\newindex{lis}
 \usepackage[unicode=true,
  bookmarks=true,bookmarksnumbered=false,bookmarksopen=false,
  breaklinks=true,pdfborder={0 0 0},pdfborderstyle={},backref=section,colorlinks=true]
@@ -37,7 +37,6 @@
  pdfsubject={improvement of  wind measurements, GV},
  pdfkeywords={Kalman, wind,uncertainty, NCAR Research Aviation Facility, research aircraft, NCAR/EOL/RAF},
   linkcolor=blue, citecolor={blue}}
-\usepackage{breakurl}
 
 \makeatletter
 
@@ -47,22 +46,22 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
 \newenvironment{lyxlist}[1]
-{\begin{list}{}
-{\settowidth{\labelwidth}{#1}
- \setlength{\leftmargin}{\labelwidth}
- \addtolength{\leftmargin}{\labelsep}
- \renewcommand{\makelabel}[1]{##1\hfil}}}
-{\end{list}}
+	{\begin{list}{}
+		{\settowidth{\labelwidth}{#1}
+		 \setlength{\leftmargin}{\labelwidth}
+		 \addtolength{\leftmargin}{\labelsep}
+		 \renewcommand{\makelabel}[1]{##1\hfil}}}
+	{\end{list}}
 \newenvironment{lyxcode}
-{\par\begin{list}{}{
-\setlength{\rightmargin}{\leftmargin}
-\setlength{\listparindent}{0pt}% needed for AMS classes
-\raggedright
-\setlength{\itemsep}{0pt}
-\setlength{\parsep}{0pt}
-\normalfont\ttfamily}%
- \item[]}
-{\end{list}}
+	{\par\begin{list}{}{
+		\setlength{\rightmargin}{\leftmargin}
+		\setlength{\listparindent}{0pt}% needed for AMS classes
+		\raggedright
+		\setlength{\itemsep}{0pt}
+		\setlength{\parsep}{0pt}
+		\normalfont\ttfamily}%
+	 \item[]}
+	{\end{list}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
 \definecolor{fgcolor}{rgb}{0.345, 0.345, 0.345}\definecolor{messagecolor}{rgb}{0, 0, 0}\definecolor{warningcolor}{rgb}{1, 0, 1}\definecolor{errorcolor}{rgb}{1, 0, 0}\setlength{\headheight}{14.5pt}\usepackage{babel}
@@ -131,13 +130,10 @@
 \makeatother
 
 \begin{document}
-
 \title{A Kalman Filter\\
 to Improve Measurements of Wind\\
 from NSF/NCAR Research Aircraft}
-
 \author{William A. Cooper}
-
 \date{\textcolor{red}{DRAFT} 6/30/2017\\
 (title page to be replaced by NCAR library template)}
 
@@ -147,7 +143,10 @@ Earth Observing Laboratory\\
 Research Aviation Facility
 
 \vfill{}
-\cleardoublepage{} \pagenumbering{roman}\tableofcontents{} \vfill{}
+\cleardoublepage{} \pagenumbering{roman}
+
+\renewcommand{\contentsname}{Table of Contents} \tableofcontents{}
+\vfill{}
 \eject
 
 %% LyX 2.2.2 created this file.  For more info, see http://www.lyx.org/.
@@ -202,7 +201,7 @@ modification of the processing script.
 \label{sec:acknowledgements}
 
 The research aircraft discussed in this technical note, the NSF/NCAR
-\index{aircraft!NSF/NCAR GV}Gulfstream V often called \textquotedbl{}HIAPER\textquotedbl{},
+\index{aircraft!NSF/NCAR GV}Gulfstream V often called \textquotedbl HIAPER\textquotedbl ,
 was the result of an extensive effort both within and outside of NCAR
 and at the National Science Foundation. Chris Webster's development
 and maintenance of the software used for data processing was a very
@@ -356,7 +355,7 @@ altitude. The second topic is needed because, for many of the early
 research projects using the \index{aircraft!NSF/NCAR GV}GV, the body
 rotation rates\index{rotation rate of aircraft!measurement} and body
 accelerations\index{acceleration!measurement}\index{measurement!acceleration}\index{measurement!rotation rate}
- were not recorded, yet they are needed by the Kalman filter. Reconstructing
+were not recorded, yet they are needed by the Kalman filter. Reconstructing
 them makes it possible to process those older \index{processing from archives}projects
 or to process from the standard data archives, \index{data!standard archive}which
 normally do not include the body rotations\index{measurement!rotation rate}
@@ -561,7 +560,7 @@ based on the derivatives used for INS mechanization\index{mechanization}\index{n
 for the change from time $k-1$ to time $k$. Then $\delta\mathbf{x}_{k}=\mathbf{T}_{k|k-1}\delta\mathbf{x}_{k-1}$
 where $\mathbf{T}$ combines the unit diagonal matrix with the time
 step\index{time step} multiplied by the derivative\index{state vector!derivative}
- matrix describing the state transition. As applied to the state vector,
+matrix describing the state transition. As applied to the state vector,
 a state transition vector would involve the derivatives used for normal
 mechanization to advance the state vector and so would duplicate the
 action of the internal INS data processing. As interpreted for an
@@ -650,7 +649,7 @@ the error-state \index{error-state vector}vector, will be used for
 the Kalman \index{Kalman filter}filter, and in that case three components
 of \index{measurement!from IRU}measured rotation rate\index{rotation rate of aircraft!measurement}
 and three components of measured acceleration\index{acceleration!measurement}
- will be added to the \index{state vector}state vector so that the
+will be added to the \index{state vector}state vector so that the
 Kalman filter can treat the possibility of error in the latter six
 components as well as the first nine. However, the purpose of this
 section is to develop expressions for the derivatives of the nine-component
@@ -697,7 +696,7 @@ item 2).
 
 \begin{enumerate}
 \item Calculate the time derivative of the state vector.\index{state vector!derivative}
- In the case of the attitude angles,\index{attitude angle!derivative}
+In the case of the attitude angles,\index{attitude angle!derivative}
 this is done by calculating the derivative\index{transformation matrix!derivative}
 of the \index{transformation!beween reference frames|see {reference \\
 frame, transformation}}\index{reference frame!transformation}transformation \index{matrix!coordinate transformation}matrix
@@ -705,7 +704,7 @@ from the \emph{a-}frame\index{reference frame!a-frame@\emph{a-}frame}
 to the \emph{l-}frame\index{reference frame!l-frame@\emph{l-}frame}
 and then using the definition of components of that matrix to find
 the derivative of the attitude angles.
-\item Use that derivative vector\index{state vector!derivative}  to increment
+\item Use that derivative vector\index{state vector!derivative} to increment
 the state vector, compensating for possible wrap-around of the heading
 at 0 and 360 deg so that values stay within that range.
 \item save the nine components of the \index{state vector}state vector
@@ -743,7 +742,7 @@ of the aircraft,\index{altitude of aircraft} with the derivative\sindex[lis]{zdo
 where dots over quantities denote the time derivatives.\\
 \item The velocity\index{velocity of aircraft!derivative} derivatives are
 determined from the measured \index{measurement!acceleration}accelerations,\index{acceleration!measurement}
- but the accelerations are measured in the \index{reference frame!a-frame@\emph{a-}frame!definition}\emph{a-}frame,
+but the accelerations are measured in the \index{reference frame!a-frame@\emph{a-}frame!definition}\emph{a-}frame,
 with axes such that the unit coordinate vectors\index{reference frame!a-frame@\emph{a-}frame!unit vectors}
 are\sindex[lis]{xhat@$\hat{x}$=unit vector forward along aircraft axis}\sindex[lis]{yhat@$\hat{y}$=unit vector in the starboard direction}\sindex[lis]{zhat@$\hat{z}$=unit vector $\hat{x}\times\hat{y}$ (generally downward)}
 $\hat{x}$ forward along the longitudinal axis of the aircraft,\index{aircraft!coordinate system}
@@ -934,7 +933,7 @@ options(digits=5)
 @
 
 \index{reference frame!transformation}The components of acceleration\index{acceleration!measurement}
- expressed in the \emph{l-}frame\index{reference frame!l-frame@\emph{l-}frame}
+expressed in the \emph{l-}frame\index{reference frame!l-frame@\emph{l-}frame}
 can be compared to the accelerations determined by differentiating
 either the INS-provided or the \index{navigation system!GPS}GPS-based
 measurements of aircraft velocity.\index{velocity of aircraft} The
@@ -968,7 +967,7 @@ and then transforming\index{reference frame!transformation} the resulting
 accelerations to the \emph{a-}frame\index{reference frame!a-frame@\emph{a-}frame}
 (where the \index{inertial reference unit}IRU \index{measurement!from IRU}measures
 accelerations). That transformation must include correction for inertial
-effects\index{inertial corrections}  as discussed in Sect.~\ref{subsec:deriv-array},
+effects\index{inertial corrections} as discussed in Sect.~\ref{subsec:deriv-array},
 item 2. The standard deviation\index{deviation, standard!acceleration}\index{standard deviation|see {deviation, standard}}
 of the difference between the measured acceleration and that determined
 by differentiating the measured aircraft velocity was minimized if
@@ -1012,7 +1011,7 @@ INS north & \Sexpr{c05} & \Sexpr{c15} & \Sexpr{s5} & \Sexpr{r5}\tabularnewline
 \caption{Results\index{navigation system!GPS}\index{navigation system!inertial}
 of regression fitting the \emph{l-}frame\index{reference frame!l-frame@\emph{l-}frame}
 \index{measurement!from INS}\index{measurement!from GPS}acceleration\index{acceleration!measurement}
- as a function of the derivative\index{velocity of aircraft!derivative}
+as a function of the derivative\index{velocity of aircraft!derivative}
 of the variable listed in the ``fit'' column. The coefficients\index{calibration!accelerometer!fit coefficients}
 represent, for example, $\dot{v}_{e}\sim c_{0}+c_{1}a_{e}^{l}$ where
 $a_{e}^{l}$ is the eastward component of acceleration after \index{reference frame!transformation}transformation
@@ -1040,7 +1039,7 @@ BLATA\sindex[var]{BLATA: body-lateral acceleration} & \Sexpr{summary(fa2)$coef[1
 \end{tabular}
 \par\end{center}
 \caption{Results like those in the preceding table but for \index{measurement!from IRU!calibration}accelerations\index{acceleration!measurement}
- in the \index{reference frame!a-frame@\emph{a-}frame}\emph{a-}frame.\label{tab:a-frame-fits}}
+in the \index{reference frame!a-frame@\emph{a-}frame}\emph{a-}frame.\label{tab:a-frame-fits}}
 %
 \end{minipage}}
 \end{table}
@@ -1113,7 +1112,7 @@ Data$BNORMA <- cfa3[1] + cfa3[2] * Data$BNORMA
 @
 
 Figure \ref{fig:plot-acc}\index{acceleration!measurement}\index{comparison!acceleration}
- shows a short flight segment comparing the measured \index{measurement!from IRU!surrogate for}accelerations
+shows a short flight segment comparing the measured \index{measurement!from IRU!surrogate for}accelerations
 and the accelerations determined by differentiating the \index{navigation system!GPS}GPS-based
 velocity and \index{reference frame!transformation}transforming to
 the \index{reference frame!a-frame@\emph{a-}frame}\emph{a-}frame.
@@ -1231,7 +1230,7 @@ and the slope coefficient is indistinguishable from unity in this
 test.
 
 \begin{table}
-\begin{centering}
+\centering{}%
 \fbox{\begin{minipage}[t]{1\columnwidth - 2\fboxsep - 2\fboxrule}%
 \begin{center}
 \begin{tabular}{|c|c|c|c|c|}
@@ -1254,7 +1253,6 @@ The listed standard deviations\index{deviation, standard!turn rate}
 are those estimated for the mean \index{measurement!from IRU!calibration}measurement.\label{tab:hrot-comparison}}
 %
 \end{minipage}}
-\par\end{centering}
 \end{table}
 
 Similar tests of the pitch and roll angles based on the GPS measurements
@@ -1719,8 +1717,8 @@ In the case of pitch and roll, the estimate of error relies on the
 derivatives of the \index{error!velocity}errors in \index{ground speed}ground-speed
 components and \index{error!position}position, which arise primarily
 from errors in those angles.\index{attitude angle!errors} For heading,
-the accelerations\index{acceleration!measurement}  determined by
-differentiating the ground-speed components produced by the \index{measurement!from INS}INS
+the accelerations\index{acceleration!measurement} determined by differentiating
+the ground-speed components produced by the \index{measurement!from INS}INS
 are compared to those determined by differentiating the \index{navigation system!GPS}GPS-based
 \index{ground speed}ground-speed \index{measurement!from GPS}components.
 This difference is dependent on the error\index{error!heading} in
@@ -1790,7 +1788,7 @@ velocity and, after differentiation, the error\index{error!horizontal accelerati
 in horizontal acceleration.
 
 If $a_{n}=a_{n}^{*}+\delta a_{n}$ where $a_{n}^{*}$ is the true
-northward acceleration\index{acceleration!measurement}  of the aircraft\index{acceleration}
+northward acceleration\index{acceleration!measurement} of the aircraft\index{acceleration}
 and $\delta a_{n}$ is the erroneous acceleration\index{acceleration!error}
 that results from pitch and position errors, then the error in acceleration
 (if the accelerometer error itself is negligible) is given by
@@ -1929,7 +1927,7 @@ the result equal to zero gives (\ref{eq:estimator-equation}).} by minimizing the
 given by (\ref{eq:ax-error}) and (\ref{eq:ay-error}) and the measured
 error given by $(a_{i}^{*}-a_{i}^{(l)})$. This then gives an estimate
 of the rotation $-\delta\psi$ that gives the best match between the
-measured accelerations\index{acceleration!measurement}  and those
+measured accelerations\index{acceleration!measurement} and those
 determined from the derivatives\index{velocity of aircraft!derivative}
 of the \index{navigation system!GPS}GPS-based ground-speed\index{ground speed}
 components. The resulting value of $\delta\psi$ from (\ref{eq:estimator-equation})
@@ -2132,13 +2130,13 @@ in (\ref{eq:alpha-fast}) and (\ref{eq:alpha-slow}), a composite
 data set was constructed from most flights from three recent projects,
 ORCAS, CSET, and \index{DEEPWAVE research project}DEEPWAVE.\footnote{For descriptions of these projects, see the EOL web site at \href{https://www.eol.ucar.edu/recent-projects-and-deployments}{this URL}.}
 A full description of how these coefficients were determined is contained
-in \index{angle of attack!empirical representation!standard reference}\href{https://drive.google.com/open?id=0B1kIUH45ca5AaFg4Sk9UWDY5OFE}{this document},
+in \index{angle of attack!empirical representation!standard reference}\href{https://drive.google.com/open\%3Fid\%3D0B1kIUH45ca5AaFg4Sk9UWDY5OFE}{this document},
 and the coefficients from that analysis are used here. They are $c_{1}=$\Sexpr{round(cff,4)}
 and \{$d$\} = \{\Sexpr{round(cfs[1], 4)}, \Sexpr{round(cfs[2], 4)},
 \Sexpr{round(cfs[3], 6)}\}. Then the variables entering the fits
 in (\ref{eq:alpha-fast}) and (\ref{eq:alpha-slow}) were obtained
 by using a low-pass Butterworth forward-and-backward filter\index{filter!Butterworth}
- with the same cutoff frequency, (1/600)~Hz, used to find the original
+with the same cutoff frequency, (1/600)~Hz, used to find the original
 coefficients. That produced the slowly varying components $(\Delta p_{\alpha}/q)_{s}$
 and $q_{s}$, and the first was subtracted from the unfiltered variable
 to find $(\Delta p_{\alpha}/q)_{f}$. The new angle-of-attack variable
@@ -2172,7 +2170,7 @@ the respective errors in \index{latitude}latitude, \index{longitude}longitude,
 altitude\index{altitude of aircraft}, eastward ground speed, northward
 ground speed, rate of climb, pitch, roll, heading, pitch-axis rotation
 rate, roll-axis rotation rate, yaw-axis rotation rate, lateral\index{acceleration!lateral}
-component of acceleration,\index{acceleration!measurement}  longitudinal
+component of acceleration,\index{acceleration!measurement} longitudinal
 component of acceleration, and normal component of acceleration. The
 \index{error!rotation rate}rotation-rate errors and acceleration
 \index{error!acceleration}errors\index{accelerometer!bias}\index{gyro!bias}
@@ -2256,7 +2254,7 @@ numerically. There will be new terms in the Jacobian describing how,
 for example, a derivative of a velocity component changes with the
 change in a component of acceleration, but not the reverse component
 describing how the derivative of a component of acceleration\index{acceleration!measurement}
- changes with the change in velocity component. The highest 6$\times$6
+changes with the change in velocity component. The highest 6$\times$6
 submatrix in the Jacobian will have 0 for all terms. 
 \item Implementation then involves having the \index{state vector!derivative}derivative
 function\index{function!derivative} return a 15-component derivative
@@ -2394,7 +2392,7 @@ if time delays are not adjusted well. For these reasons, a 1-Hz data
 file will be used for the following example, and the measurements
 of components of the velocity and of the attitude angles\index{attitude angle!lag}
 as well as the rotation rates and accelerations\index{acceleration!measurement}
- will be shifted in time where needed and then smoothed before applying
+will be shifted in time where needed and then smoothed before applying
 the Kalman filter. DEEPWAVE\index{DEEPWAVE research project} flight
 16 (4 July 2014) was selected, and the measurements were filtered
 with 11-s smoothing of accelerations\index{acceleration!smoothing}
@@ -2441,7 +2439,7 @@ and in the second by differentiating the \index{navigation system!GPS}GPS-based
 components of the aircraft velocity. The latter direction then provides
 a \index{heading!error!reference}reference toward which the former
 can be updated. Unfortunately, the measured accelerations\index{acceleration!measurement}
- are too noisy for this to be effective except during turns, so updating
+are too noisy for this to be effective except during turns, so updating
 to this reference value must consider the variance in the estimated
 error. 
 
@@ -2486,7 +2484,7 @@ was followed to remove this time shift:
 \index{measurement!from GPS}measurements to obtain $\dot{v}_{e}$
 and $\dot{v}_{n}$.
 \item Transform\index{reference frame!transformation} the unshifted body
-accelerations\index{acceleration!measurement}  to the \index{reference frame!l-frame@\emph{l-}frame}\emph{l-}frame,
+accelerations\index{acceleration!measurement} to the \index{reference frame!l-frame@\emph{l-}frame}\emph{l-}frame,
 with rotation-rate \index{inertial corrections}corrections, to obtain
 the eastward and northward components of acceleration ($a_{e}^{(l)}$,
 $a_{n}^{(l)}$) in the local-level frame (\emph{l-}frame). 
@@ -2653,7 +2651,7 @@ at the resolution of these plots. This good agreement arises from
 the corrections CLAT and CLON shown as the green lines, which show
 a smoothly varying \index{Schuler oscillation}Schuler oscillation.\footnote{Before addition to the original measurement, this correction has been
 filtered using a three-pole low-pass Butterworth filter\index{filter!Butterworth}
- with cutoff frequency\index{filter!cutoff frequency} corresponding
+with cutoff frequency\index{filter!cutoff frequency} corresponding
 to a period of 600~s. This avoids the introduction of noise from
 the Kalman filter that otherwise would contaminate the high-frequency
 variance \index{spectrum!variance}spectra.} Using the new variable ZROC\sindex[var]{ZROC: altitude, INS new}
@@ -2661,10 +2659,10 @@ from Sect.~\ref{subsec:ROC} for altitude\index{altitude of aircraft!new variable
 leads to only a small \index{altitude!offset}offset in vertical position;
 this would be 100 times larger if the \index{navigation system!inertial}INS-provided
 variable ALT\sindex[var]{ALT: altitude, INS}\index{variable in data files!ALT}
- had been used, because then the correction would need to remove the
+had been used, because then the correction would need to remove the
 difference between pressure altitude,\index{altitude of aircraft!pressure}
 used by the INS, and geometric altitude\index{altitude of aircraft!geometric}
- from the GPS. 
+from the GPS. 
 
 At higher resolution than plotted here, there are step-change features
 in the KF result that are not present in the GPS measurement, at a
@@ -2759,15 +2757,15 @@ being transmitted to the GV data system for recording, and the INS
 internal processing includes a \index{baro-inertial loop}baro-inertial
 loop that updates to the pressure altitude.\index{altitude of aircraft!pressure}
 Section \ref{subsec:ROC} of this technical note and this \index{rate of climb!ROC memo}memo
-(\href{https://drive.google.com/open?id=0B1kIUH45ca5AMXpaWlIyWWxwU2M}{Recommendation161107f.pdf})
+(\href{https://drive.google.com/open\%3Fid\%3D0B1kIUH45ca5AMXpaWlIyWWxwU2M}{Recommendation161107f.pdf})
 argue that \sindex[var]{VSPD: rate of climb, INS}VSPD is a poor variable
 to use when calculating the vertical wind\index{wind!vertical!{*}{*}}
 and that an alternative \index{ROC=rate of climb}variable\sindex[var]{ROC: rate of climb, INS new}
 (ROC) represents the rate of climb of the aircraft better while still
 remaining independent of the GPS-based measurements. That new variable
 has been used in the present calculation and in Fig.~\ref{fig:plot-Kalman-velocity}\index{velocity of aircraft!Kalman filter}\index{DEEPWAVE research project}
- instead of VSPD. The Kalman filter then updates that variable to
-the \index{navigation system!GPS}GPS-based \index{measurement!from GPS}measurement
+instead of VSPD. The Kalman filter then updates that variable to the
+\index{navigation system!GPS}GPS-based \index{measurement!from GPS}measurement
 (GGVSPD), to produce the new variable \index{ROC=rate of climb}ROCKF\sindex[var]{ROCKF: rate of climb, Kalman filter}
 that is shown in this plot. The mean difference between the GPS value
 and the corrected measurement from the Kalman filter\index{Kalman filter}
@@ -3092,7 +3090,7 @@ used to calculate vertical wind is the rate-of-climb of the aircraft,
 for which there are two options: \index{ROC=rate of climb}ROCKF\sindex[var]{ROCKF: rate of climb, Kalman filter}
 and \sindex[var]{GGVSPD: rate of climb, GPS}GGVSPD.\index{variable in data files!GGVSPD}
 The former uses the accelerations\index{acceleration!measurement}
- from the INS\index{navigation system!inertial} and so should have
+from the INS\index{navigation system!inertial} and so should have
 the best \index{spectral characteristics!high frequency}high-frequency
 characteristics, although \index{navigation system!GPS}GPS receivers
 provide very good measurements now even at high frequency. The other
@@ -3352,21 +3350,21 @@ Rate~<-~1~~\#\#~the~data~rate~of~this~file
 
 \#\#~retrieve~dimension~info~from~the~old~file
 
-Dimensions~<-~attr~(D,~\textquotedbl{}Dimensions\textquotedbl{})
+Dimensions~<-~attr~(D,~\textquotedbl Dimensions\textquotedbl )
 
-Dim~<-~Dimensions{[}{[}\textquotedbl{}Time\textquotedbl{}{]}{]}
+Dim~<-~Dimensions{[}{[}\textquotedbl Time\textquotedbl{]}{]}
 
 \#\#~variables~to~add~to~the~netCDF~file:~(add~more)
 
-VarNew~<-~c(\textquotedbl{}LATKF\textquotedbl{})~~~
+VarNew~<-~c(\textquotedbl LATKF\textquotedbl )~~~
 
-VarOld~<-~c(\textquotedbl{}LAT\textquotedbl{})
+VarOld~<-~c(\textquotedbl LAT\textquotedbl )
 
-VarUnits~<-~c(\textquotedbl{}degrees\textquotedbl{})
+VarUnits~<-~c(\textquotedbl degrees\textquotedbl )
 
-VarLongName~<-~c(\textquotedbl{}latitude,~KF\textquotedbl{})
+VarLongName~<-~c(\textquotedbl latitude,~KF\textquotedbl )
 
-VarStdName~<-~c(\textquotedbl{}INS~latitude,~Kalman-filter-corrected\textquotedbl{})
+VarStdName~<-~c(\textquotedbl INS~latitude,~Kalman-filter-corrected\textquotedbl )
 
 \#\#~create~the~new~variables
 
@@ -3382,7 +3380,7 @@ for~(i~in~1:length(VarNew))~\{~~\#\#~only~one~in~this~example
 
 ~~~~~~~~~~~~~~~~~~~~dim=Dim,~
 
-~~~~~~~~~~~~~~~~~~~~missval=as.single(-32767.),~prec=\textquotedbl{}float\textquotedbl{},~
+~~~~~~~~~~~~~~~~~~~~missval=as.single(-32767.),~prec=\textquotedbl float\textquotedbl ,~
 
 ~~~~~~~~~~~~~~~~~~~~longname=VarLongName{[}i{]})
 
@@ -3402,7 +3400,7 @@ for~(i~in~1:length(VarNew))~\{~~\#\#~only~one~in~this~example
 
 ~~copy\_attributes~(ATV,~VarNew{[}i{]},~newfile)
 
-~~ncatt\_put~(newfile,~VarNew{[}i{]},~attname=\textquotedbl{}standard\_name\textquotedbl{},~
+~~ncatt\_put~(newfile,~VarNew{[}i{]},~attname=\textquotedbl standard\_name\textquotedbl ,~
 
 ~~~~~~~~~~~~~attval=VarStdName{[}i{]})
 
@@ -3490,7 +3488,7 @@ is maintained for this document. The data files\index{file!data!archive}
 in this archive contain \index{R language!data.frames}R data.frames
 and are preserved as binary-format 'Rdata' files via R 'save' commands.
 The code in the GitHub archive has appropriate 'load' commands to
-read these data files from a subdirectory named 'Data' (/Data or \textasciitilde{}/Data
+read these data files from a subdirectory named 'Data' (/Data or \textasciitilde /Data
 or /home/Data) but this is not part of the GitHub repository because
 it is too large to be appropriate there. To reproduce this research,
 those data files have to be transferred separately from the NCAR HPSS
@@ -3532,20 +3530,20 @@ SessionInfo}
 \clearpage
 \phantomsection \addcontentsline{toc}{section}{List of Symbols}
 
-\printindex[lis]{}
+\printindex[lis][List of Symbols]
 
 \clearpage
 \phantomsection \addcontentsline{toc}{section}{Variable Names and Acronyms}
 
-\printindex[var]{}\index{Variable Names}
+\printindex[var][Variable Names and Acronyms]\index{Variable Names}
 
 \clearpage
 \phantomsection \addcontentsline{toc}{section}{Index}
 
-\printindex[idx]{}
+\printindex[idx][Index]
 
 \clearpage
-\phantomsection \addcontentsline{toc}{section}{References}
+%\phantomsection \addcontentsline{toc}{section}{References}
 
 \label{sec:bibliography} 
 
@@ -3555,7 +3553,7 @@ SessionInfo}
 %\centerline{-- Blank Page, End of this Technical Report --}
 \vfill\eject
 \clearpage
-\addcontentsline{toc}{section}{End}
+%\addcontentsline{toc}{section}{End}
 
 <<make-zip-archive, INCLUDE=TRUE>>=
 
