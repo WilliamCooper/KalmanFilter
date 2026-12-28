@@ -447,7 +447,7 @@ fname = sprintf("%s%s/%s%s.nc", Directory, ProjectDir, Project, Flight)
 VarList <- c('BLATA', 'BLONGA', 'BNORMA', 'BPITCHR', 'BROLLR', 'BYAWR')
 VarList <- c(VarList, 'LAT', 'LON', 'ALT', 'GGLAT', 'GGLON', 'GGALT')
 VarList <- c(VarList, 'VEW', 'VNS', 'VSPD', 'GGVEW', 'GGVNS', 'GGVSPD')
-VarList <- c(VarList, 'PITCH', 'ROLL', 'THDG')
+VarList <- c(VarList, 'PITCH', 'ROLL', 'THDG', 'ACINS', 'TASX')
 ReloadData <- FALSE
 # ReloadData <- TRUE
 SaveRData <- sprintf("%s.Rdata", thisFileName)
